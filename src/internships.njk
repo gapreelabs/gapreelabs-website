@@ -72,11 +72,9 @@ subjects:
     <div>
       <h2>Show us something you made.</h2>
       <p>A class project, a hackathon build or a half-finished idea all count.</p>
-      <p>Form not working? Email <a href="mailto:{{ site.internEmail }}?subject=Internship%20application">{{ site.internEmail }}</a>.</p>
+      <p>The form writes the email for you and opens it in your email app, so you can check it and press Send. You can also write to <a href="mailto:{{ site.email }}?subject=Internship%20application">{{ site.email }}</a> yourself.</p>
     </div>
-    <form name="internship" method="POST" action="/application-received.html" data-netlify="true" data-netlify-honeypot="website">
-      <input type="hidden" name="form-name" value="internship">
-      <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+    <form id="application" method="post" enctype="text/plain" action="mailto:{{ site.email }}?subject=Internship%20application" data-to="{{ site.email }}">
       <p><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></p>
       <p><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="200"></p>
       <p><label for="college">College</label><input id="college" name="college" autocomplete="organization" required maxlength="150"></p>
@@ -92,8 +90,9 @@ subjects:
         </select></p>
       <p><label for="link">Link to your resume or portfolio</label><input id="link" name="link" type="url" inputmode="url" spellcheck="false" placeholder="https://…" aria-describedby="link-help" required maxlength="500">
         <small id="link-help">Google Drive, LinkedIn, GitHub or your own site. Check that anyone with the link can open it.</small></p>
-      <p class="send"><button class="btn" type="submit">Send application</button>
+      <p class="send"><button class="btn" type="submit">Write the email</button>
         <small>We use these details only to consider your application. Read our <a href="/privacy-policy.html">privacy policy</a>.</small></p>
+      <p id="sent" role="status"></p>
     </form>
   </div>
 </section>

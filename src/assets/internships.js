@@ -18,3 +18,32 @@ document.querySelectorAll('[data-track]').forEach((link) => link.addEventListene
 }));
 
 document.getElementById('finder').hidden = false;
+
+// The application is written as an email and opened in the student's own email app.
+const form = document.getElementById('application');
+const sent = document.getElementById('sent');
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const v = (id) => document.getElementById(id).value.trim();
+  const subject = `Internship application: ${v('track')}, ${v('name')}`;
+  const body = [
+    'Hello Gapreelabs,',
+    '',
+    `I would like to apply for the ${v('track')} internship.`,
+    '',
+    `Name: ${v('name')}`,
+    `Email: ${v('email')}`,
+    `College: ${v('college')}`,
+    `Year of study: ${v('year')}`,
+    `Track: ${v('track')}`,
+    `Resume or portfolio: ${v('link')}`,
+    '',
+  ].join('\r\n');
+  const to = form.dataset.to;
+  const href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  const again = document.createElement('a');
+  again.href = href;
+  again.textContent = 'Open the email again';
+  sent.replaceChildren(`Your email app should now open with your application written out. Press Send there to apply. If nothing opened, email these details to ${to}. `, again);
+  window.location.href = href;
+});

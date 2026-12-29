@@ -5,6 +5,16 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# The old thank-you page of the application form
+[[redirects]]
+  from = "/application-received.html"
+  to = "/internships.html"
+  status = 301
+[[redirects]]
+  from = "/application-received"
+  to = "/internships.html"
+  status = 301
+
 # Pages from the old site
 [[redirects]]
   from = "/reading-culture.html"
@@ -52,4 +62,4 @@
   [headers.values]
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
-    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'none'"

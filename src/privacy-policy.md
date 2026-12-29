@@ -31,7 +31,7 @@ We do not sell your personal information, and we do not send marketing email fro
 
 ## Who else handles it
 
-- **Netlify** hosts this website and receives the application form on our behalf.
+- **Netlify** hosts this website. The application form does not send anything to it: it opens your own email app, and nothing is sent until you press Send there.
 - **Cloudflare** helps deliver the website and routes email sent to us.
 - **Our email provider** stores the messages we receive.
 

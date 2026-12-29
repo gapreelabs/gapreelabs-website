@@ -136,7 +136,8 @@ form input, form select { width: 100%; min-height: 3rem; padding: 0.6rem 0.8rem;
 form input:hover, form select:hover { border-color: var(--color-blue); } form input:user-invalid, form select:user-invalid { border: 2px solid var(--color-error); }
 form small { display: block; margin-top: 0.4rem; font-size: 0.9375rem; color: var(--color-ink); }
 .send small { margin-top: 0.9rem; }
-.trap { position: absolute; left: -9999px; }
+#sent:empty { display: none; }
+#sent { margin-top: 1rem; font-weight: 600; }
 .reach { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3rem 4rem; padding-bottom: clamp(5rem, 10vw, 8rem); }
 .reach h2 { font-size: 1.75rem; margin-bottom: 1rem; } .reach .big { font: 600 clamp(1.25rem, 2.6vw, 1.75rem)/1.5 var(--font-display); } .reach p + p:not(.big) { margin-top: 1rem; }
 address { font-style: normal; margin-bottom: 1rem; } .note { grid-column: 1 / -1; border-top: 3px solid var(--color-ink); padding-top: 1.25rem; font-size: 1.25rem; }

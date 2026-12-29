@@ -1,0 +1,68 @@
+---
+title: "Gapreelabs: we build tools for learning"
+description: "Gapreelabs is a Bengaluru edtech lab working on coding, music, robotics and the software that runs learning centres. Internships for college students."
+script: toy.js
+---
+<section class="hero wrap">
+  <div class="say">
+    <h1>We build tools for learning.<br> Come build them with us.</h1>
+    <div>
+      <p>Gapreelabs is a Bengaluru edtech lab working on coding, music, robotics and the software that runs learning centres.</p>
+      <a class="btn" href="/internships.html#apply">Apply for an internship</a>
+    </div>
+  </div>
+  <div class="toy" id="toy" hidden>
+    <svg class="icons" aria-hidden="true">
+      <symbol id="move-f" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></symbol>
+      <symbol id="move-l" viewBox="0 0 24 24"><path d="M19 20v-6a5 5 0 0 0-5-5H4M9.5 3.5 4 9l5.5 5.5"/></symbol>
+      <symbol id="move-r" viewBox="0 0 24 24"><path d="M5 20v-6a5 5 0 0 1 5-5h10M14.5 3.5 20 9l-5.5 5.5"/></symbol>
+    </svg>
+    <p class="try">Get the robot to the flag.</p>
+    <svg id="board" viewBox="0 0 600 376" role="img"></svg>
+    <div class="panel">
+      <p class="part" id="moves-label">Your program</p>
+      <ol id="moves" aria-labelledby="moves-label"></ol>
+      <div class="add" role="group" aria-label="Add a move">
+        <button type="button" data-move="l"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#move-l"/></svg>Left</button>
+        <button type="button" data-move="f"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#move-f"/></svg>Forward</button>
+        <button type="button" data-move="r"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#move-r"/></svg>Right</button>
+      </div>
+      <div class="do"><button type="button" id="run">Run</button><button type="button" id="clear">Clear</button></div>
+      <p id="say" role="status">Press Run, then add the missing moves.</p>
+    </div>
+    <p class="hint">Just a toy for this page, not one of our products.</p>
+  </div>
+</section>
+
+<section id="work" class="work wrap">
+  <h2>Five things on the bench</h2>
+  <ul>
+    {%- for a in areas %}
+    <li><h3>{{ a.name }}</h3><p>{{ a.text }}{% if a.link %} <a href="{{ a.link }}">See Gapify</a>{% endif %}</p></li>
+    {%- endfor %}
+  </ul>
+  <p class="status">Our coding studio, <a href="/gapify/">Gapify</a>, is open to try. Our other products are in development.</p>
+</section>
+
+<section class="intern">
+  <div class="wrap">
+    <h2>Internships for college students, on work that is still being made</h2>
+    <div>
+      <p class="terms">Three to six months, in our Bengaluru office. Applications are open all year.</p>
+      <a class="btn light" href="/internships.html">See the internships</a>
+    </div>
+    <ul class="list">
+      {%- for t in tracks %}
+      <li><h3>{{ t.name }}</h3><p>{{ t.text }}</p></li>
+      {%- endfor %}
+    </ul>
+  </div>
+</section>
+
+<section class="about wrap">
+  <h2>About the lab</h2>
+  <div>
+    <p>We design and build edtech products in Bengaluru, from software to 3D models. Students work with us on products while they are being made.</p>
+    <p>If you run a school, want to partner with us or just have a question, <a href="/contact.html">talk to us</a>.</p>
+  </div>
+</section>

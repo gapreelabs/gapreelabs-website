@@ -1,0 +1,55 @@
+[build]
+  command = "npm run build"
+  publish = "_site"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Pages from the old site
+[[redirects]]
+  from = "/reading-culture.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/reading-culture"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/music-education.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/music-education"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/stem-robotics.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/stem-robotics"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/startup-training.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/startup-training"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/research-innovation.html"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/research-innovation"
+  to = "/"
+  status = 301
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"

@@ -1,0 +1,99 @@
+---
+title: "Internships for college students | Gapreelabs"
+description: "Three to six month internships in Bengaluru on coding platforms, music technology, ERP systems, and 3D design and robotics. Applications open all year."
+permalink: /internships.html
+script: internships.js
+subjects:
+  - { id: cs, name: Computer science or IT }
+  - { id: ec, name: Electronics }
+  - { id: me, name: "Mechanical, mechatronics or robotics" }
+  - { id: ds, name: Design }
+  - { id: any, name: Something else }
+---
+<section class="pagehead wrap">
+  <h1>Build something real before you graduate.</h1>
+  <p>Internships for college students, in our Bengaluru office, on products that are still being made.</p>
+</section>
+
+<section id="tracks" class="tracks wrap">
+  <fieldset id="finder" hidden>
+    <legend>What are you studying?</legend>
+    {%- for s in subjects %}
+    <label><input type="radio" name="subject" value="{{ s.id }}"><span>{{ s.name }}</span></label>
+    {%- endfor %}
+  </fieldset>
+  <h2 id="found" aria-live="polite">Four internship tracks</h2>
+  <ol>
+    {%- for t in tracks %}
+    <li data-fit="{{ t.fit }}">
+      <h3>{{ t.name }}</h3>
+      <p>{{ t.text }}</p>
+      <p class="know">Useful to know: {{ t.know }}</p>
+      <a href="#apply" data-track="{{ t.name }}">Apply for {{ t.name }}</a>
+    </li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="deal wrap">
+  <h2>What to expect</h2>
+  <dl>
+    <div><dt>Length</dt><dd>Three to six months</dd></div>
+    <div><dt>Place</dt><dd>In our Bengaluru office</dd></div>
+    <div><dt>When</dt><dd>Applications are open all year</dd></div>
+    <div><dt>Stipend and probation</dt><dd>As per discussion</dd></div>
+    <div><dt>At the end</dt><dd>A certificate. Strong interns may be offered full-time roles.</dd></div>
+  </dl>
+</section>
+
+<section class="steps wrap">
+  <h2>From application to offer</h2>
+  <ol>
+    <li><h3>Apply</h3><p>Send the form below with a link to your resume.</p></li>
+    <li><h3>Screening</h3><p>We review it within 5 to 7 business days.</p></li>
+    <li><h3>Task</h3><p>If shortlisted, you get a small task from your track.</p></li>
+    <li><h3>Interview</h3><p>A final conversation with the team, then an offer.</p></li>
+  </ol>
+</section>
+
+<section class="qa wrap">
+  <h2>Questions students ask</h2>
+  <div>
+    <details open><summary>Do I need experience?</summary><p>Not necessarily. Coursework, personal projects and hackathon builds all count. Show us what you have made.</p></details>
+    <details><summary>Can final-year students apply?</summary><p>Yes. Strong interns may be offered full-time roles after graduating.</p></details>
+    <details><summary>Can I apply for more than one track?</summary><p>Choose the one that suits you best in the form. If another interests you too, tell us when we talk.</p></details>
+    <details><summary>When can I start?</summary><p>Applications are open all year, and we will work around your college schedule.</p></details>
+    <details><summary>Do you provide accommodation?</summary><p>No, but we can help you find affordable options near the office.</p></details>
+  </div>
+</section>
+
+<section id="apply" class="apply">
+  <div class="wrap">
+    <div>
+      <h2>Show us something you made.</h2>
+      <p>A class project, a hackathon build or a half-finished idea all count.</p>
+      <p>Form not working? Email <a href="mailto:{{ site.internEmail }}?subject=Internship%20application">{{ site.internEmail }}</a>.</p>
+    </div>
+    <form name="internship" method="POST" action="/application-received.html" data-netlify="true" data-netlify-honeypot="website">
+      <input type="hidden" name="form-name" value="internship">
+      <p class="trap" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off"></label></p>
+      <p><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required maxlength="100"></p>
+      <p><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" spellcheck="false" required maxlength="200"></p>
+      <p><label for="college">College</label><input id="college" name="college" autocomplete="organization" required maxlength="150"></p>
+      <p><label for="year">Year of study</label>
+        <select id="year" name="year" required>
+          <option value="">Choose one</option>
+          <option>First year</option><option>Second year</option><option>Third year</option><option>Fourth year</option><option>Postgraduate</option><option>Other</option>
+        </select></p>
+      <p><label for="track">Track</label>
+        <select id="track" name="track" required>
+          <option value="">Choose one</option>
+          {%- for t in tracks %}<option>{{ t.name }}</option>{% endfor %}
+        </select></p>
+      <p><label for="link">Link to your resume or portfolio</label><input id="link" name="link" type="url" inputmode="url" spellcheck="false" placeholder="https://…" aria-describedby="link-help" required maxlength="500">
+        <small id="link-help">Google Drive, LinkedIn, GitHub or your own site. Check that anyone with the link can open it.</small></p>
+      <p class="send"><button class="btn" type="submit">Send application</button>
+        <small>We use these details only to consider your application. Read our <a href="/privacy-policy.html">privacy policy</a>.</small></p>
+    </form>
+  </div>
+</section>

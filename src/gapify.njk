@@ -1,0 +1,196 @@
+---
+title: "Gapify: coding and robotics studio for ESP32 | Gapreelabs"
+description: "Gapify turns a student's idea into a working gadget: blocks and Python for ESP32, a simulator, {extensions} parts, {projects} project ideas and AI help. Free to start."
+image: /assets/img/gapify/og.jpg
+imageAlt: "The Gapify editor running a smart room program in its simulator, with no board."
+jsonld:
+  "@context": https://schema.org
+  "@type": SoftwareApplication
+  name: Gapify
+  url: https://gapify.gapreelabs.com/
+  applicationCategory: EducationalApplication
+  operatingSystem: "Web browser (Chrome or Edge)"
+  description: "A coding studio in the browser for real electronics: block coding and MicroPython for ESP32 boards, a simulator, wiring help, project ideas, robotics lessons and AI help that knows the student's board."
+  inLanguage: [en, hi]
+  image: https://gapreelabs.com/assets/img/gapify/og.jpg
+  audience: { "@type": EducationalAudience, educationalRole: student }
+  offers: { "@type": Offer, price: "0", priceCurrency: INR }
+  publisher: { "@type": Organization, name: Gapreelabs, url: "https://gapreelabs.com" }
+permalink: /gapify/index.html
+app: https://gapify.gapreelabs.com/
+story:
+  - { step: "Say the idea", text: "In Ideas & design the student types: water my plant when the soil is dry." }
+  - { step: "Gapify plans it", text: "The parts (ESP32, soil sensor, relay, small pump), the steps and the blocks, using only blocks that exist for that board." }
+  - { step: "Make the blocks", text: "The program opens as a new project, already checked: no pin used twice, no missing setup block." }
+  - { step: "How to connect", text: "The wiring is drawn on a picture of the student's own board, with the part's safety note word for word." }
+  - { step: "Simulate, then Run", text: "See it work without a board, then run it on the real one." }
+  - { step: "Add a dashboard", text: "A gauge for the soil and a button to water by hand, open on a phone." }
+ai:
+  - { name: "Ideas & design", text: "No idea yet? It suggests some that fit your parts. Have one? It designs it. Practice mode leaves gaps for the student to fill." }
+  - { name: "Fix it", text: "Reads the error and the console, finds the block that failed and spots missing setup blocks." }
+  - { name: "Look it up", text: "First what Gapify already knows: the block, the part's help page, its wiring note, the lessons. Then the AI's explanation." }
+  - { name: "Chat with your program", text: "About the open program and the board only. It can change the program and says what it changed." }
+  - { name: "Sparky", text: "The tutor on every help page: explains words, asks quiz questions, suggests what to try next." }
+  - { name: "The lesson coach", text: "Knows the lesson the student is on: another explanation, a hint, help when stuck. Level tests have no coach." }
+more:
+  - { name: "Simulator", text: "{simulator} of the {extensions} extensions run in the browser with drawn parts, Wi-Fi requests included." }
+  - { name: "{projects} project ideas", text: "What it does, what you learn, the parts, the pins and the most common mistake. Many open as ready blocks.", link: "extensions/projects/p/smart-dustbin.html", more: "See the smart dustbin" }
+  - { name: "Teach the camera (trial)", text: "Hands, poses, things or sounds, learnt in the browser so the board can react. Nothing leaves the computer." }
+  - { name: "Hindi too", text: "The editor works in English or Hindi, and the AI answers in Hindi when Hindi is chosen." }
+clients:
+  - { name: Parents, text: "Your child describes a gadget, then plans it, builds it and wires it safely, with an AI tutor that explains instead of doing the work. You choose what the AI may do.", page: families.html, link: "Gapify for families" }
+  - { name: Schools, text: "Lessons mapped to CBSE, ICSE, Cambridge and IB, a simulator for classes without enough boards, seats, tasks and marks, live classes, and AI you can switch off per class.", page: for-schools.html, link: "Gapify for schools" }
+  - { name: Institutes and franchise partners, text: "Robotics levels with final builds, level tests and certificates, workshops with seat codes, and a take-home page that turns a workshop into sign-ups.", page: for-franchise-partners.html, link: "Gapify for institutes" }
+  - { name: Kit makers, text: "Your kit's parts first in the app, starter projects and lessons for what is in the box, and a Gapify code in every box.", page: for-kit-makers.html, link: "Gapify for kit makers" }
+  - { name: Electronics shops, text: "A page for every part you sell, and a free \"Try it on Gapify\" button that opens the part's example in the simulator.", page: for-hardware-sellers.html, link: "Gapify for shops" }
+---
+<section class="g-hero wrap">
+  <div class="g-say">
+    <img class="g-logo" src="/assets/img/gapify/logo.png" alt="Gapify" width="400" height="124">
+    <h1>From an idea to a working gadget</h1>
+    <p>Say what you want to build. Gapify plans it, writes the blocks, shows the wiring and runs it.</p>
+    <p class="g-acts"><a class="btn" href="{{ app }}">Try Gapify free</a> <a class="g-more" href="#who">Who it is for</a></p>
+    <p class="g-small">Sign in free with your email or Google. Runs in Chrome or Edge, nothing to install.</p>
+  </div>
+
+  <figure class="g-shot">
+    <a class="g-zoom" href="/assets/img/gapify/simulator.webp"><img src="/assets/img/gapify/simulator.webp" width="1600" height="1000" fetchpriority="high" alt="The Gapify editor: a block program for a smart room on the left, setting up a button, an LED, a light sensor, an ultrasonic sensor, a servo, a relay and a screen; on the right the simulator runs it on a pretend ESP32, with a Press button and sliders for light and distance."></a>
+    <figcaption>A smart room in blocks, running in the simulator with no board.</figcaption>
+  </figure>
+</section>
+
+<section id="who" class="g-who wrap">
+  <h2>Who Gapify is for</h2>
+  <ol>
+    {%- for c in clients %}
+    <li><h3>{{ c.name }}</h3><p>{{ c.text | nums(gapify) }}</p><a href="{{ app }}{{ c.page }}">{{ c.link }}</a></li>
+    {%- endfor %}
+  </ol>
+</section>
+
+<section class="g-facts wrap" aria-labelledby="facts-h">
+  <h2 id="facts-h" class="vh">Gapify in numbers</h2>
+  <dl>
+    <div><dt>{{ gapify.extensions }}</dt><dd>extensions for sensors, displays, motors and internet services</dd></div>
+    <div><dt>{{ gapify.simulator }}</dt><dd>of them also work in the simulator, before the box arrives</dd></div>
+    <div><dt>{{ gapify.projects }}</dt><dd>project ideas, from weather stations to robot cars</dd></div>
+    <div><dt>{{ gapify.tools }}</dt><dd>workbench tools, each ending with Make blocks</dd></div>
+  </dl>
+</section>
+
+<section class="g-story wrap" aria-labelledby="story-h">
+  <h2 id="story-h">Idea to working project</h2>
+  <p class="g-lead">“Water my plant when the soil is dry.” About 30 minutes, with the parts on the table.</p>
+  <div class="g-story-body">
+    <ol>
+      {%- for s in story %}
+      <li><h3>{{ s.step }}</h3><p>{{ s.text | nums(gapify) }}</p></li>
+      {%- endfor %}
+    </ol>
+    <div class="g-shots">
+      <figure class="g-shot"><a class="g-zoom" href="/assets/img/gapify/ai-ideas.webp"><img src="/assets/img/gapify/ai-ideas.webp" width="1600" height="1000" loading="lazy" alt="Ideas and design: the plan for a plant that waters itself, with a relay and a soil moisture sensor on an ESP32, five build steps, how the program thinks, and a Make the blocks button."></a><figcaption>Step 2: the plan, with a Make the blocks button.</figcaption></figure>
+      <figure class="g-shot"><a class="g-zoom" href="/assets/img/gapify/wiring.webp"><img src="/assets/img/gapify/wiring.webp" width="1600" height="1000" loading="lazy" alt="How to connect: the soil sensor and the relay wired to GPIO 34 and GPIO 26 on a drawing of an ESP32 board, with the relay's safety note from its help page."></a><figcaption>Step 4: the wiring for this board, with the part's own safety note.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="g-ai">
+  <div class="wrap">
+    <h2>AI that knows your board</h2>
+    <p class="g-lead">Built into each step, and given what a general AI does not have: the chosen board, the real blocks of every extension, the wiring notes, the open program and what the console said.</p>
+    <ul>
+      {%- for a in ai %}
+      <li><h3>{{ a.name }}</h3><p>{{ a.text | nums(gapify) }}</p></li>
+      {%- endfor %}
+    </ul>
+    <figure class="g-shot g-wide"><a class="g-zoom" href="/assets/img/gapify/fix-it.webp"><img src="/assets/img/gapify/fix-it.webp" width="1600" height="1000" loading="lazy" alt="Fix it: a KeyError traceback, and Gapify's answer: the program reads sensor 2 but only sensor 1 is set up, it stopped at the block that reads sensor 2, with Show the block and how to fix it."></a><figcaption>Fix it finds the block that failed and says why, in plain words.</figcaption></figure>
+    <p class="g-note">The AI never says how to wire a part: wiring always comes from the part's checked help page. Programs it makes are checked before they open, and always open as a new project.</p>
+  </div>
+</section>
+
+<section class="g-rows wrap">
+  <h2>Everything else on the bench</h2>
+  <article class="g-row g-tall">
+    <img src="/assets/img/gapify/dashboard-phone.webp" width="600" height="1300" loading="lazy" alt="A Gapify dashboard on a phone: a soil moisture gauge at 60%, light at 72%, the pump OK, an auto watering switch, a Water now button, a soil history chart and a watering log.">
+    <div>
+      <h3>Dashboards on phones</h3>
+      <p>Drag in gauges, charts, switches and buttons. The board serves the dashboard itself, over Wi-Fi or its own hotspot: any phone, no internet, no app. Record the values as a spreadsheet, or share a live view for up to two hours.</p>
+    </div>
+  </article>
+  <article class="g-row">
+    <a class="g-zoom" href="/assets/img/gapify/scene.webp"><img src="/assets/img/gapify/scene.webp" width="1600" height="1000" loading="lazy" alt="The Scene beside the blocks: a catch-the-stars game on a night backdrop with a falling star and a paddle, and the blocks that move the paddle with the arrow keys."></a>
+    <div>
+      <h3>Scene and games</h3>
+      <p>Actors on a backdrop that the board's program moves, so a real button can play the game. Draw your own actors or bring them from Scratch, then upload, and the scene keeps running on an OLED screen.</p>
+    </div>
+  </article>
+  <article class="g-row">
+    <a class="g-zoom" href="/assets/img/gapify/lesson.webp"><img src="/assets/img/gapify/lesson.webp" width="1600" height="1000" loading="lazy" alt="A lesson beside the editor: the student asks why their LED is on all the time, and the lesson coach explains the pull-up and what to change, with hint buttons below."></a>
+    <div>
+      <h3>Lessons as a path</h3>
+      <p>Lessons open beside the editor, in blocks or Python, for the student's own board, with a coach that knows the lesson. Robotics levels 1 and 2, with 3 to 7 being added, and draft lessons for CBSE, ICSE, Cambridge and IB MYP.</p>
+    </div>
+  </article>
+  <article class="g-row">
+    <a class="g-zoom" href="/assets/img/gapify/my-class.webp"><img src="/assets/img/gapify/my-class.webp" width="1600" height="1000" loading="lazy" alt="My class for a demo school: each student's progress through Level 1 lesson by lesson, quiz scores, the last lesson date, a warning that two students have done no lesson for 14 days, and Post to Classroom and Download CSV buttons."></a>
+    <div>
+      <h3>For teachers: My class</h3>
+      <p>Seats and batches, every student's progress lesson by lesson, tasks with hand-ins and marks, live classes where the teacher can take over a student's program, Post to Classroom and a CSV download.</p>
+    </div>
+  </article>
+  <article class="g-row">
+    <img src="/assets/img/gapify/part-page.webp" width="1100" height="1012" loading="lazy" alt="Gapify's help page for the HC-SR04 ultrasonic distance sensor: what it does, where it is used, and a wiring warning that its echo pin gives out 5 volts.">
+    <div>
+      <h3>Every part explained</h3>
+      <p>Each extension brings blocks, a Python library and a help page: the big idea, the maths and electronics, experiments, a quiz, and a wiring note that saves the part. <a href="{{ app }}extensions/ultrasonic/docs/ultrasonic_docs.html">See the ultrasonic sensor</a></p>
+    </div>
+  </article>
+  <article class="g-row">
+    <a class="g-zoom" href="/assets/img/gapify/tools.webp"><img src="/assets/img/gapify/tools.webp" width="1600" height="1000" loading="lazy" alt="The Tools page: cards for Board check, with an ESP32 pin map, Servo calibrator, Remote control, with a joystick and a horn button, and Robot arm, drawn from the side and from above."></a>
+    <div>
+      <h3>Tools for the workbench</h3>
+      <p>Board check, servo calibrator, robot arm, remote control, melody maker, LED art, calculators, plotter, IR remote learner, car tuner and games. Whatever you tune becomes a ready program.</p>
+    </div>
+  </article>
+  <ul class="g-also">
+    {%- for m in more %}
+    <li><h3>{{ m.name | nums(gapify) }}</h3><p>{{ m.text | nums(gapify) }}{% if m.link %} <a href="{{ app }}{{ m.link }}">{{ m.more }}</a>{% endif %}</p></li>
+    {%- endfor %}
+  </ul>
+  <p class="g-boards"><strong>Boards:</strong> during early access Gapify works with ESP32 boards, by USB cable, Wi-Fi or Bluetooth. Arduino and Raspberry Pi Pico support comes later, and BBC micro:bit is on the way.</p>
+</section>
+
+<section class="g-junior">
+  <div class="wrap">
+    <div>
+      <h2>Gapify Junior, for ages 4 to 7</h2>
+      <p>Picture blocks with spoken names make a real toy light up, move and play sounds, in English, Hindi or Kannada. 28 short lessons are led by a grown-up. It is a trial, and it needs no sign-in.</p>
+      <a class="btn light" href="{{ app }}junior-about.html">About Gapify Junior</a>
+    </div>
+    <img src="/assets/img/gapify/child.webp" width="1180" height="800" loading="lazy" alt="The children's page: a turntable, a radio and a button at the top; a row of picture blocks below them; a big green start button on the left.">
+  </div>
+</section>
+
+
+<section class="g-safe wrap">
+  <img src="/assets/img/gapify/families-settings-dark.webp" width="606" height="742" loading="lazy" alt="The Family settings window: AI and Tools unticked, Python, Trials, Dashboard and Adding extensions ticked; below, a progress link with Copy and Stop the link.">
+  <div>
+    <h2>Safe by design</h2>
+    <ul>
+      <li>Teachers switch AI off for a class; parents switch it off in Family settings.</li>
+      <li>Questions to the AI and its answers are not kept by Gapify.</li>
+      <li>Parents get a progress link: lessons, time and project titles, never the programs.</li>
+      <li>Lessons run at 3.3 or 5 volts and never go near a wall socket.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="g-end">
+  <div class="wrap">
+    <h2>Build something that works today</h2>
+    <div>
+      <p>Free to start, with no card. During early access, AI is included with a small daily limit.</p>
+      <p class="g-acts"><a class="btn light" href="{{ app }}">Try Gapify free</a> <a class="g-more" href="/contact.html">Talk to us</a></p>
+    </div>
+  </div>
+</section>

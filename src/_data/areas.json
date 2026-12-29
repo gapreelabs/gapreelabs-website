@@ -1,0 +1,7 @@
+[
+  { "name": "Coding platforms", "text": "Places to write a first program and see it run.", "link": "/gapify/" },
+  { "name": "Music assistance", "text": "Software that helps people practise and learn music." },
+  { "name": "ERP systems", "text": "The everyday software behind running a learning centre." },
+  { "name": "3D design", "text": "Modelling for robotics and hands-on learning." },
+  { "name": "Skills training", "text": "Training in the skills all of this work needs." }
+]

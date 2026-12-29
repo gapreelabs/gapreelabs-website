@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <meta name="description" content="{{ description | nums(gapify) }}">
+  {%- if noindex %}
+  <meta name="robots" content="noindex">
+  {%- else %}
+  <link rel="canonical" href="{{ site.url }}{{ '/' if page.url == '/' else page.url }}">
+  {%- endif %}
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Gapreelabs">
+  <meta property="og:title" content="{{ title }}">
+  <meta property="og:description" content="{{ description | nums(gapify) }}">
+  <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+  {%- if image %}
+  <meta property="og:image" content="{{ site.url }}{{ image }}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="{{ imageAlt }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {%- else %}
+  <meta name="twitter:card" content="summary">
+  {%- endif %}
+  {%- if jsonld %}
+  <script type="application/ld+json">{{ jsonld | dump | safe }}</script>
+  {%- endif %}
+  <meta name="theme-color" content="#e9f5fd">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="preload" href="/assets/fonts/technor-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
+  {%- if script %}
+  <script type="module" src="/assets/{{ script }}"></script>
+  {%- endif %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top wrap">
+    <a href="/" class="mark"><img src="/assets/img/gapreelabs-logo.png" alt="Gapreelabs home" width="520" height="86"></a>
+    <nav aria-label="Main">
+      <a href="/gapify/"{% if page.url == '/gapify/' %} aria-current="page"{% endif %}>Gapify</a>
+      <a href="/#work">What we work on</a>
+      <a href="/internships.html"{% if page.url == '/internships.html' %} aria-current="page"{% endif %}>Internships</a>
+      <a href="/contact.html"{% if page.url == '/contact.html' %} aria-current="page"{% endif %}>Contact</a>
+    </nav>
+  </header>
+  <main id="main">
+{{ content | safe }}
+  </main>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Gapreelabs LLP, Jambusavari Dinne Main Road, Bengaluru 560083</p>
+      <nav aria-label="Footer">
+        <a href="/contact.html">Talk to us</a>
+        <a href="{{ site.linkedin }}">LinkedIn</a>
+        <a href="/privacy-policy.html">Privacy</a>
+        <a href="/terms-of-use.html">Terms</a>
+      </nav>
+      <p>&copy; {{ year }} Gapreelabs LLP</p>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,6 @@
+[
+  { "name": "Coding platforms", "fit": "cs ec", "text": "Help make places where people learn to program.", "know": "Web development, Python, JavaScript" },
+  { "name": "Music technology", "fit": "cs ec", "text": "Work on software that supports people learning music.", "know": "Web or mobile development, audio basics. Playing an instrument helps." },
+  { "name": "ERP systems", "fit": "cs", "text": "Build the everyday software behind a learning centre.", "know": "Python, JavaScript, databases" },
+  { "name": "3D design and robotics", "fit": "ec me ds", "text": "Model and prototype parts for robotics and learning.", "know": "3D modelling, Arduino or Raspberry Pi, prototyping" }
+]
